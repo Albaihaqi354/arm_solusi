@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: education_aid_db_dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: education_aid
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_dev_data:
+
+# Docker Compose untuk development (hanya database)
+# Backend dan frontend dijalankan secara lokal:
+#   cd backend && go run ./cmd/server/main.go
+#   cd frontend && npm run dev

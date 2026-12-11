@@ -1,0 +1,13 @@
+# Git
+.git
+.gitignore
+
+# Dependencies (akan di-install saat build)
+node_modules/
+
+# Build output (akan di-build saat Docker build)
+dist/
+
+# Env files
+.env
+*.env

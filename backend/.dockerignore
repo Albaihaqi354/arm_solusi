@@ -1,0 +1,17 @@
+# Git
+.git
+.gitignore
+
+# Env files
+.env
+*.env
+
+# Binaries
+server
+*.exe
+
+# Uploads (mounted as volume)
+uploads/
+
+# Test files
+*_test.go
